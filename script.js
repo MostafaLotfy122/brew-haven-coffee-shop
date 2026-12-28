@@ -583,7 +583,7 @@ async function loadActiveOffer() {
         let offerTextDiv = document.getElementById("offer-text");
         if (!offerTextDiv) { 
             const buttonsDiv = document.querySelector(".hero-details .buttons");
-            if (buttonsDiv) {/
+            if (buttonsDiv) {
                 offerTextDiv = document.createElement("div");
                 offerTextDiv.id = "offer-text";
                 offerTextDiv.className = "offer-text";
