@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven - Coffee Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CUSTOMER LOGIN PAGE -->
+    <div id="login-page" class="login-page">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="coffee-icon">☕</div>
+                <h2>Welcome to Brew Haven</h2>
+                <p>Please enter your details to continue</p>
+                <form id="customerLoginForm">
+                    <input type="text" id="customerName" placeholder="Your Name" required>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <select id="countryCode" class="country-select" style="flex: 1; padding: 15px; border: 1px solid #ddd; border-radius: 30px; background: white; font-size: 1rem;">
+                            <option value="+20">🇪🇬 +20 (Egypt)</option>
+                            <option value="+966">🇸🇦 +966 (Saudi Arabia)</option>
+                            <option value="+971">🇦🇪 +971 (UAE)</option>
+                            <option value="+974">🇶🇦 +974 (Qatar)</option>
+                            <option value="+965">🇰🇼 +965 (Kuwait)</option>
+                            <option value="+973">🇧🇭 +973 (Bahrain)</option>
+                            <option value="+968">🇴🇲 +968 (Oman)</option>
+                            <option value="+962">🇯🇴 +962 (Jordan)</option>
+                            <option value="+961">🇱🇧 +961 (Lebanon)</option>
+                            <option value="+90">🇹🇷 +90 (Turkey)</option>
+                            <option value="+44">🇬🇧 +44 (UK)</option>
+                            <option value="+1">🇺🇸 +1 (USA)</option>
+                            <option value="+49">🇩🇪 +49 (Germany)</option>
+                            <option value="+33">🇫🇷 +33 (France)</option>
+                            <option value="+61">🇦🇺 +61 (Australia)</option>
+                        </select>
+                        <input type="tel" id="customerPhone" placeholder="Phone number" style="flex: 2; padding: 15px; border: 1px solid #ddd; border-radius: 30px;" required>
+                    </div>
+                    <button type="button" class="login-btn" onclick="customerLogin()">Continue to Coffee ☕</button>
+                </form>
+                <p class="admin-link">Are you an admin? <a href="#" onclick="showAdminLogin()">Admin Login →</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN PAGE -->
+    <div id="admin-login-page" class="login-page" style="display: none;">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="coffee-icon">👑</div>
+                <h2>Admin Login</h2>
+                <p>Enter admin credentials</p>
+                <form id="adminLoginForm">
+                    <input type="email" id="adminEmail" placeholder="Admin Email" required>
+                    <input type="password" id="adminPassword" placeholder="Password" required>
+                    <button type="button" class="login-btn" onclick="adminLogin()">Login as Admin</button>
+                </form>
+                <p><a href="#" onclick="showCustomerLogin()">← Back to Customer Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPIN WHEEL MODAL -->
+    <div id="spinModal" class="spin-modal">
+        <div class="spin-modal-content">
+            <span class="spin-modal-close" onclick="closeSpinModal()">&times;</span>
+            <h2><i class="fas fa-gift"></i> Daily Lucky Spin!</h2>
+            <p>Spin the wheel and win amazing prizes!</p>
+            <div class="wheel-container">
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+                <button id="spinBtn" class="spin-button" onclick="spinWheel()">SPIN!</button>
+            </div>
+            <div id="spinResult" class="spin-result"></div>
+            <p class="spin-note">🎁 One spin per day! Click X to close when ready.</p>
+        </div>
+    </div>
+
+    <!-- QR CODE MODAL -->
+    <div id="qrModal" class="qr-modal">
+        <div class="qr-modal-content">
+            <span class="qr-modal-close" onclick="closeQRModal()">&times;</span>
+            <img id="qrModalImage" class="qr-modal-image" src="" alt="QR Code">
+            <p class="qr-modal-text">📱 Scan with your phone camera to view our complete menu PDF</p>
+         <!--   <button class="qr-modal-download" onclick="downloadMenuPDF()">📥 Download PDF Menu</button>-->
+        </div>
+    </div>
+
+    <!-- MAP MODAL -->
+    <div id="mapModal" class="qr-modal">
+        <div class="qr-modal-content" style="max-width: 800px;">
+            <span class="qr-modal-close" onclick="closeMapModal()">&times;</span>
+            <h3><i class="fa-solid fa-location-dot"></i> Our Location</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1919.1866849861653!2d31.399641729521026!3d30.112600245756077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145817aa78713183%3A0xab75f72babc49629!2sStarbucks!5e0!3m2!1sen!2seg!4v1778531978793!5m2!1sen!2seg" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <p class="qr-modal-text">📍 Cairo International Airport, Terminal 3, Cairo, Egypt</p>
+            <button class="qr-modal-download" onclick="window.open('https://maps.google.com/?q=Cairo+International+Airport+Terminal+3', '_blank')">Open in Google Maps</button>
+        </div>
+    </div>
+
+    <!-- MAIN CUSTOMER WEBSITE -->
+    <div id="customer-website" style="display: none;">
+        <header>
+            <nav class="navbar">
+                <a href="#" class="nav-logo" onclick="showHome(); return false;">
+                    <h2 class="logo-text">☕ Coffee</h2>
+                </a>
+                <div class="cart-icon-container" onclick="showCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </div>
+                <button class="menu-btn" id="menuOpenBtn" onclick="openMenu()">☰</button>
+                <ul class="nav-menu" id="navMenu">
+                    <button class="close-btn" id="menuCloseBtn" onclick="closeMenu()">✕</button>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="showHome(); return false;">Home</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="showAbout(); return false;">About</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="showMenu(); return false;">Menu</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="showOrderHistory(); return false;"><i class="fas fa-history"></i> Orders</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="showReviews(); return false;">Reviews</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="showGallery(); return false;">Gallery</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="showContact(); return false;">Contact</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <!-- HOME SECTION -->
+            <section id="home-section" class="hero-section">
+                <div class="section-content">
+                    <div class="hero-details">
+                        <div id="welcome-message" class="welcome-message"></div>
+                        <h2 class="title">Best Coffee</h2>
+                        <h3 class="subtitle">Make your day great with our special coffee!</h3>
+                        <p class="description">Welcome to Brew Haven at Cairo Airport - where Egyptian warmth meets exceptional coffee. ☕🇪🇬</p>
+                        <div class="buttons">
+                            <a href="#" class="button order-now" onclick="showMenu(); return false;">Order Now</a>
+                            <a href="#" class="button contact-us" onclick="showContact(); return false;">Contact Us</a>
+                        </div>
+                        <div class="spin-daily-btn-container">
+                            <button class="spin-daily-btn" onclick="openSpinModal()"><i class="fas fa-gift"></i> 🎡 Daily Spin & Win!</button>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper">
+                        <img src="images/coffee-hero-section.png" alt="Coffee" class="hero-image">
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAVORITES SECTION -->
+            <div id="favorites-container" class="favorites-container" style="display: none;">
+                <div class="section-content">
+                    <h2 class="section-title">❤️ Your Favorite Items</h2>
+                    <div id="favorites-list" class="favorites-list"></div>
+                </div>
+            </div>
+
+            <!-- OWNERS SECTION -->
+            <section id="owners-section" class="owners-section" style="display: none;">
+                <div class="section-content">
+                    <h2 class="section-title">Meet Our Founders</h2>
+                    <div class="owners-container">
+                        <div class="owner-card"><div class="owner-image"><img src="images/owner1.jpg" alt="Ahmed Hassan" onerror="this.src='https://via.placeholder.com/200x200?text=Ahmed'"></div><h3 class="owner-name">Ahmed Hassan</h3><p class="owner-role">☕ Head Barista & Co-Founder</p><p class="owner-bio">With over 15 years of experience in specialty coffee, Ahmed brings passion and precision to every cup.</p></div>
+                        <div class="owner-card"><div class="owner-image"><img src="images/owner2.jpg" alt="Nadia Mahmoud" onerror="this.src='https://via.placeholder.com/200x200?text=Nadia'"></div><h3 class="owner-name">Nadia Mahmoud</h3><p class="owner-role">🌟 Operations & Co-Founder</p><p class="owner-bio">A hospitality expert with a vision to blend Egyptian warmth with world-class coffee culture.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHY BREW HAVEN SECTION -->
+            <section id="why-section" class="why-section" style="display: none;">
+                <div class="section-content">
+                    <h2 class="section-title">Why Brew Haven?</h2>
+                    <div class="why-container">
+                        <div class="why-card"><i class="fas fa-map-marker-alt"></i><h3>📍 Prime Location</h3><p>Cairo International Airport, Terminal 3</p></div>
+                        <div class="why-card"><i class="fas fa-clock"></i><h3>🕒 Open 24/7</h3><p>We never close! Always ready to serve you.</p></div>
+                        <div class="why-card"><i class="fas fa-mug-hot"></i><h3>☕ Premium Quality</h3><p>Finest Ethiopian and Colombian beans.</p></div>
+                        <div class="why-card"><i class="fas fa-heart"></i><h3>🤝 Egyptian Hospitality</h3><p>Experience "Tarahib" - traditional welcome.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMBOS SECTION -->
+            <section id="combos-section" class="combos-section" style="display: none;">
+                <div class="section-content">
+                    <h2 class="section-title">Special Combos</h2>
+                    <div class="combos-container">
+                        <div class="combo-card"><div class="combo-icon">🌅</div><h3>Breakfast Combo</h3><p class="combo-desc">Espresso + Croissant + Orange Juice</p><p class="combo-price">$8.99</p><button class="combo-order-btn" onclick="addToCart('breakfastCombo', 'Breakfast Combo', 8.99)">Add to Cart</button></div>
+                        <div class="combo-card"><div class="combo-icon">🥪</div><h3>Lunch Combo</h3><p class="combo-desc">Double Cheese Burger Sandwich + Latte + Cookie</p><p class="combo-price">$12.99</p><button class="combo-order-btn" onclick="addToCart('lunchCombo', 'Lunch Combo', 12.99)">Add to Cart</button></div>
+                        <div class="combo-card"><div class="combo-icon">🍰</div><h3>Coffee & Dessert</h3><p class="combo-desc">Hot chocolate + Cheesecake</p><p class="combo-price">$7.99</p><button class="combo-order-btn" onclick="addToCart('coffeeDessert', 'Coffee & Dessert', 7.99)">Add to Cart</button></div>
+                        <div class="combo-card"><div class="combo-icon">👨‍👩‍👧‍👦</div><h3>Family Combo</h3><p class="combo-desc">4 Espresso + 4 Chocolate Cake </p><p class="combo-price">$24.99</p><button class="combo-order-btn" onclick="addToCart('familyCombo', 'Family Combo', 24.99)">Add to Cart</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT SECTION -->
+            <section id="about-section" class="about-section" style="display: none;">
+                <div class="section-content">
+                    <div class="about-image-wrapper"><img src="images/about-image.jpg" alt="About" class="about-image"></div>
+                    <div class="about-details">
+                        <h2 class="section-title">About Us</h2>
+                        <p class="text">📍 Located at Cairo International Airport, Terminal 3, Brew Haven is your perfect stop for exceptional coffee and warm Egyptian hospitality.</p>
+                        <p class="text">☕ From traditional Arabic coffee to specialty lattes, we blend authentic flavors with modern brewing techniques.</p>
+                        <p class="text">🇪🇬 Open 24/7, we're always ready to welcome you with a smile and a great cup of coffee.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MENU SECTION with SEARCH BAR -->
+            <section id="menu-section" class="menu-section" style="display: none;">
+                <h2 class="section-title">Our Menu</h2>
+                <div class="section-content">
+                    <div class="menu-search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="menuSearchInput" class="menu-search-input" placeholder="Search for coffee, desserts, combos..." onkeyup="searchMenuItems()">
+                        <button class="search-clear-btn" onclick="clearSearch()">✕</button>
+                    </div>
+                    <div id="search-results" class="search-results" style="display: none;"></div>
+                    <ul class="menu-list" id="menuListOriginal">
+                        <li class="menu-item" onclick="showCategoryItems('hot')"><img src="images/hot-beverages.png" alt="Hot Beverages" class="menu-image"><h3 class="name">Hot Beverages</h3><p class="text">Wide range of steaming hot coffee</p></li>
+                        <li class="menu-item" onclick="showCategoryItems('cold')"><img src="images/cold-beverages.png" alt="Cold Beverages" class="menu-image"><h3 class="name">Cold Beverages</h3><p class="text">Creamy and frothy cold coffee</p></li>
+                        <li class="menu-item" onclick="showCategoryItems('refreshment')"><img src="images/refreshment.png" alt="Refreshment" class="menu-image"><h3 class="name">Refreshment</h3><p class="text">Fruit and icy refreshing drinks</p></li>
+                        <li class="menu-item" onclick="showCategoryItems('combos')"><img src="images/special-combo.png" alt="Special Combos" class="menu-image"><h3 class="name">Special Combos</h3><p class="text">Favorite eating and drinking combos</p></li>
+                        <li class="menu-item" onclick="showCategoryItems('desserts')"><img src="images/desserts.png" alt="Dessert" class="menu-image"><h3 class="name">Dessert</h3><p class="text">Sweet treats for your cravings</p></li>
+                        <li class="menu-item" onclick="showCategoryItems('burger')"><img src="images/burger-frenchfries.png" alt="Burger & Fries" class="menu-image"><h3 class="name">Burger & Fries</h3><p class="text">Quick bites to satisfy hunger</p></li>
+                    </ul>
+                    <div class="qr-section">
+                        <button class="qr-toggle-btn" onclick="openQRModal()"><i class="fas fa-qrcode"></i> 📱 Scan QR Code for Full Menu</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="items-display-section" class="items-display-section" style="display: none;">
+                <button class="back-to-menu-btn" onclick="showMenu()">← Back to Menu</button>
+                <div id="items-content"></div>
+            </section>
+
+            <section id="cart-section" class="cart-section" style="display: none;">
+                <button class="back-to-menu-btn" onclick="showMenu()">← Back to Menu</button>
+                <h2 class="section-title">Your Cart</h2>
+                <div id="cart-content" class="cart-content"></div>
+                <div class="cart-total"><h3>Total: $<span id="cart-total">0.00</span></h3><button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button></div>
+            </section>
+
+            <section id="checkout-section" class="checkout-section" style="display: none;">
+                <button class="back-to-menu-btn" onclick="showCart()">← Back to Cart</button>
+                <h2 class="section-title">Checkout</h2>
+                <div id="checkout-content" class="checkout-content"></div>
+                <div class="promo-code-section">
+                    <h3><i class="fas fa-ticket-alt"></i> Have a Promo Code?</h3>
+                    <div class="promo-input-group">
+                        <input type="text" id="promoCodeInput" placeholder="Enter promo code" class="promo-input">
+                        <button onclick="applyPromoCode()" class="apply-promo-btn">Apply</button>
+                    </div>
+                    <div id="promo-message" class="promo-message"></div>
+                </div>
+                <div class="checkout-actions">
+                    <button class="confirm-order-btn" onclick="confirmOrder()">Confirm Order</button>
+                    <button class="cancel-order-btn" onclick="showCart()">Cancel</button>
+                </div>
+            </section>
+
+            <!-- ORDER HISTORY SECTION -->
+            <section id="orderhistory-section" class="orderhistory-section" style="display: none;">
+                <h2 class="section-title">📦 Your Order History</h2>
+                <div class="section-content">
+                    <div id="orderhistory-list" class="orderhistory-list"></div>
+                </div>
+            </section>
+
+            <section id="reviews-section" class="reviews-section" style="display: none;">
+                <h2 class="section-title">Customer Reviews</h2>
+                <div class="section-content">
+                    <div class="add-review-form">
+                        <h3>💬 Share Your Experience</h3>
+                        <div class="review-form-container">
+                            <input type="text" id="reviewUserName" placeholder="Your Name" class="review-input">
+                            <div class="star-rating">
+                                <span>Rating: </span>
+                                <i class="far fa-star" data-rating="1" onclick="setRating(1)"></i>
+                                <i class="far fa-star" data-rating="2" onclick="setRating(2)"></i>
+                                <i class="far fa-star" data-rating="3" onclick="setRating(3)"></i>
+                                <i class="far fa-star" data-rating="4" onclick="setRating(4)"></i>
+                                <i class="far fa-star" data-rating="5" onclick="setRating(5)"></i>
+                                <input type="hidden" id="reviewRating" value="5">
+                            </div>
+                            <textarea id="reviewFeedback" rows="3" placeholder="Write your review here..." class="review-textarea"></textarea>
+                            <button class="submit-review-btn" onclick="submitReview()">📝 Submit Review</button>
+                        </div>
+                    </div>
+                    <div class="slider-container swiper">
+                        <div class="slider-wrapper">
+                            <ul class="reviews-list swiper-wrapper" id="reviews-list"></ul>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery-section" class="gallery-section" style="display: none;">
+                <h2 class="section-title">Gallery</h2>
+                <div class="section-content">
+                    <ul class="gallery-list">
+                        <li class="gallery-item"><img src="images/gallery-1.jpg" alt="Gallery" class="gallery-image"></li>
+                        <li class="gallery-item"><img src="images/gallery-2.jpg" alt="Gallery" class="gallery-image"></li>
+                        <li class="gallery-item"><img src="images/gallery-3.jpg" alt="Gallery" class="gallery-image"></li>
+                        <li class="gallery-item"><img src="images/gallery-4.jpg" alt="Gallery" class="gallery-image"></li>
+                        <li class="gallery-item"><img src="images/gallery-5.jpg" alt="Gallery" class="gallery-image"></li>
+                        <li class="gallery-item"><img src="images/gallery-6.jpg" alt="Gallery" class="gallery-image"></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact-section" class="contact-section" style="display: none;">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="section-content">
+                    <div class="contact-info-wrapper">
+                        <ul class="contact-info-list">
+                            <li class="contact-info"><i class="fa-solid fa-location-crosshairs"></i> Cairo International Airport, Terminal 3, Cairo, Egypt</li>
+                            <li class="contact-info"><i class="fa-regular fa-envelope"></i> info@brewhaven.com.eg</li>
+                            <li class="contact-info"><i class="fa-solid fa-phone"></i> +20 2 1234 5678</li>
+                            <li class="contact-info"><i class="fa-regular fa-clock"></i> Open 24/7</li>
+                        </ul>
+                    </div>
+                    <div class="contact-form-wrapper">
+                        <h3>Send us a message</h3>
+                        <form class="contact-form" onsubmit="return submitContactMessage()">
+                            <input type="text" id="contactName" placeholder="Your name" class="form-input" required>
+                            <input type="tel" id="contactPhone" placeholder="Your phone number" class="form-input" required>
+                            <textarea id="contactMessage" placeholder="Your message" class="form-input" required></textarea>
+                            <button type="submit" class="submit-button">Send Message</button>
+                        </form>
+                        <div class="message-history-container">
+                            <h3>📬 Your Conversation History</h3>
+                            <div id="user-messages-history" class="user-messages-history"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer-section">
+                <div class="section-content">
+                    <p class="copyright-text">© 2026 Brew Haven - Cairo Airport</p>
+                    <div class="social-link-list">
+                        <a href="https://www.facebook.com/share/1CqEwzt9hw/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/brewhaven_coffeeshop?igsh=MTcxMjRjb3o1eHJrZA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <div class="social-link map-link" onclick="openMapModal(); return false;">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="admin-panel" style="display: none;">
+        <div class="admin-header">
+            <h1>☕ Brew Haven - Admin Panel</h1>
+            <button onclick="adminLogout()" class="logout-btn">Logout</button>
+        </div>
+        
+        <div class="admin-container">
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-coffee"></i>
+                    <h3 id="total-items">0</h3>
+                    <p>Total Items</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3 id="low-stock-count">0</h3>
+                    <p>Low Stock (≤5)</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-times-circle"></i>
+                    <h3 id="out-stock-count">0</h3>
+                    <p>Out of Stock</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>📦 Manage Stock</h2>
+                <div id="inventory-list"></div>
+            </div>
+
+            <div class="admin-section">
+                <h2>🎡 Spin Wheel Control</h2>
+                <div class="spin-toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="spinWheelToggle" onchange="toggleSpinWheelForUsers()">
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="spinToggleStatus">Spin wheel is ACTIVE for customers</span>
+                    <button class="admin-btn" onclick="resetDailySpins()">Reset All Spins (Test)</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>🏷️ Create Promo Code Offer</h2>
+                <div class="promo-form-container">
+                    <div class="promo-form">
+                        <div class="form-group">
+                            <label>Promo Code</label>
+                            <input type="text" id="promoCode" placeholder="e.g., SAVE15" class="promo-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Discount (%)</label>
+                            <input type="number" id="promoDiscount" placeholder="15" class="promo-input" min="1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Offer Message</label>
+                            <input type="text" id="promoMsg" placeholder="15% off on all items!" class="promo-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Valid for (hours)</label>
+                            <input type="number" id="promoHours" placeholder="24" class="promo-input" value="24">
+                        </div>
+                        <button onclick="createPromoOffer()" class="create-promo-btn">
+                            <i class="fas fa-plus-circle"></i> Create Promo
+                        </button>
+                    </div>
+                    
+                    <div class="active-promos-section">
+                        <h3>Active Promo Codes</h3>
+                        <div id="active-promos-list" class="active-promos-list">
+                            <div class="loading-promos">Loading promo codes...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>💬 Reply to Reviews</h2>
+                <div id="admin-reviews-list"></div>
+            </div>
+
+            <div class="admin-section">
+                <h2>✉️ Contact Messages</h2>
+                <div id="admin-messages-list"></div>
+            </div>
+
+            <div class="admin-section">
+                <h2>👥 Registered Users</h2>
+                <div id="users-list"></div>
+            </div>
+
+            <div class="admin-section">
+                <h2>📦 Recent Orders</h2>
+                <div id="orders-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
